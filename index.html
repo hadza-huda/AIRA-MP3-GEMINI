@@ -18,7 +18,7 @@
       --muted: #9fb0c4;
       --border: rgba(229, 184, 75, 0.28);
     }
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; min-width: 0; }
     html, body {
       margin: 0;
       padding: 0;
@@ -31,15 +31,14 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* Layar utama 1 layar Android */
     .stage {
       width: 100%;
+      max-width: 100%;
       height: 100dvh;
-      max-width: 480px;
       margin: 0 auto;
-      padding: max(10px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom));
+      padding: max(8px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom));
       display: grid;
-      grid-template-rows: auto 1fr auto auto;
+      grid-template-rows: auto minmax(0, 1fr) auto;
       gap: 8px;
       overflow: hidden;
     }
@@ -48,21 +47,23 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      background: rgba(16, 24, 39, 0.92);
+      gap: 6px;
+      background: rgba(16, 24, 39, 0.94);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 8px 10px;
+      padding: 7px 9px;
+      width: 100%;
     }
     .brand {
       display: flex;
       align-items: center;
       gap: 8px;
+      flex: 1;
       min-width: 0;
     }
     .brand img {
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border-radius: 9px;
       object-fit: cover;
       border: 1px solid var(--gold);
@@ -70,7 +71,7 @@
       flex-shrink: 0;
     }
     .brand-title {
-      font-size: 0.96rem;
+      font-size: 0.92rem;
       font-weight: 700;
       color: var(--gold);
       white-space: nowrap;
@@ -79,7 +80,7 @@
     }
     .top-actions {
       display: flex;
-      gap: 6px;
+      gap: 5px;
       flex-shrink: 0;
     }
 
@@ -88,43 +89,42 @@
       background: var(--panel-2);
       color: var(--text);
       border-radius: 10px;
-      padding: 7px 10px;
-      font-size: 0.78rem;
+      padding: 7px 8px;
+      font-size: 0.75rem;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
     button.primary, .btn-file.primary {
       background: linear-gradient(135deg, var(--emerald), var(--emerald-dark));
       border-color: var(--gold);
     }
-    button.active {
-      outline: 2px solid var(--gold);
-    }
     input[type="file"] { display: none; }
 
-    /* Area tengah: Cover + Judul */
     .player-hero {
-      background: rgba(16, 24, 39, 0.9);
+      background: rgba(16, 24, 39, 0.92);
       border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: 16px;
       padding: 10px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      min-height: 0;
       gap: 8px;
+      width: 100%;
+      overflow: hidden;
     }
     .cover-wrap {
-      width: min(56vw, 230px);
+      width: min(58vw, 220px);
       aspect-ratio: 1 / 1;
-      max-height: 100%;
-      border-radius: 16px;
+      max-height: calc(100% - 54px);
+      border-radius: 14px;
       overflow: hidden;
       background: var(--panel-2);
       border: 1px solid rgba(255,255,255,0.1);
-      flex-shrink: 1;
     }
     .cover-wrap img {
       width: 100%;
@@ -135,17 +135,16 @@
     .track-info {
       text-align: center;
       width: 100%;
-      padding: 0 4px;
     }
     .track-title {
-      font-size: 0.98rem;
+      font-size: 0.92rem;
       font-weight: 700;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
     .track-meta {
-      font-size: 0.76rem;
+      font-size: 0.73rem;
       color: var(--muted);
       white-space: nowrap;
       overflow: hidden;
@@ -153,98 +152,88 @@
       margin-top: 2px;
     }
 
-    /* Seek & Kontrol */
     .panel {
-      background: rgba(16, 24, 39, 0.92);
+      background: rgba(16, 24, 39, 0.94);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 10px 12px;
+      padding: 9px 10px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
+      width: 100%;
     }
     .seek-row {
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: 0.72rem;
+      gap: 6px;
+      font-size: 0.7rem;
       color: var(--muted);
+      width: 100%;
     }
     input[type="range"] {
       flex: 1;
+      width: 100%;
       accent-color: var(--gold);
       margin: 0;
     }
     .controls {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 5px;
+      width: 100%;
     }
-    .controls button {
-      padding: 9px 4px;
-      font-size: 0.76rem;
-      text-align: center;
+    .controls button, .controls .btn-file {
+      padding: 8px 2px;
+      font-size: 0.72rem;
+      width: 100%;
     }
     .sub-controls {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      font-size: 0.73rem;
+      gap: 6px;
+      font-size: 0.72rem;
       color: var(--gold);
+      width: 100%;
     }
     .status {
+      flex: 1;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      flex: 1;
     }
 
-    /* Drawer Kiri (EQ) & Kanan (Playlist) */
     .backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.58);
+      background: rgba(0, 0, 0, 0.62);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.22s ease;
+      transition: opacity 0.2s ease;
       z-index: 20;
     }
     .backdrop.open {
       opacity: 1;
       pointer-events: auto;
     }
-
     .drawer {
       position: fixed;
       top: 0;
       bottom: 0;
-      width: min(84vw, 350px);
+      width: min(86vw, 340px);
       background: var(--panel);
       border: 1px solid var(--border);
-      padding: max(14px, env(safe-area-inset-top)) 14px max(14px, env(safe-area-inset-bottom));
+      padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
       z-index: 30;
-      transition: transform 0.25s ease;
+      transition: transform 0.24s ease;
     }
-    .drawer-left {
-      left: 0;
-      border-radius: 0 18px 18px 0;
-      transform: translateX(-105%);
-    }
-    .drawer-left.open {
-      transform: translateX(0);
-    }
-    .drawer-right {
-      right: 0;
-      border-radius: 18px 0 0 18px;
-      transform: translateX(105%);
-    }
-    .drawer-right.open {
-      transform: translateX(0);
-    }
+    .drawer-left { left: 0; border-radius: 0 16px 16px 0; transform: translateX(-108%); }
+    .drawer-left.open { transform: translateX(0); }
+    .drawer-right { right: 0; border-radius: 16px 0 0 16px; transform: translateX(108%); }
+    .drawer-right.open { transform: translateX(0); }
 
     .drawer-head {
       display: flex;
@@ -254,88 +243,38 @@
       padding-bottom: 6px;
       border-bottom: 1px solid rgba(255,255,255,0.08);
     }
-    .drawer-head strong {
-      font-size: 0.92rem;
-      color: var(--gold);
-    }
+    .drawer-head strong { font-size: 0.88rem; color: var(--gold); }
 
-    .eq-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      overflow: auto;
-      padding-right: 2px;
-    }
-    .eq-card {
-      background: var(--panel-2);
-      border-radius: 12px;
-      padding: 10px;
-      font-size: 0.8rem;
-    }
-    .eq-row {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 6px;
-    }
-    .eq-card input { width: 100%; }
+    .eq-list { display: flex; flex-direction: column; gap: 8px; overflow: auto; }
+    .eq-card { background: var(--panel-2); border-radius: 10px; padding: 9px; font-size: 0.78rem; }
+    .eq-row { display: flex; justify-content: space-between; margin-bottom: 5px; }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 6px;
-    }
+    .grid-2 { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; }
     select, input[type="text"] {
       width: 100%;
       background: var(--panel-2);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 8px 9px;
-      font-size: 0.82rem;
-      min-width: 0;
+      padding: 7px 8px;
+      font-size: 0.8rem;
     }
-    .track-list {
-      flex: 1;
-      overflow: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      min-height: 0;
-    }
+    .track-list { flex: 1; overflow: auto; display: flex; flex-direction: column; gap: 6px; }
     .track-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding: 8px 9px;
+      gap: 6px;
+      padding: 7px 8px;
       border-radius: 10px;
       background: rgba(255,255,255,0.04);
       border: 1px solid transparent;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
     }
-    .track-item.playing {
-      border-color: var(--gold);
-      background: rgba(0, 133, 119, 0.24);
-    }
-    .track-item-info { min-width: 0; }
-    .track-item-title {
-      font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .track-item-sub {
-      font-size: 0.7rem;
-      color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .note {
-      font-size: 0.72rem;
-      color: var(--muted);
-      line-height: 1.35;
-    }
+    .track-item.playing { border-color: var(--gold); background: rgba(0, 133, 119, 0.24); }
+    .track-item-title { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .track-item-sub { font-size: 0.68rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .note { font-size: 0.72rem; color: var(--muted); line-height: 1.35; }
   </style>
 </head>
 <body>
@@ -347,7 +286,7 @@
       </div>
       <div class="top-actions">
         <button id="openEqBtn" type="button">EQ ◀</button>
-        <button id="openPlaylistBtn" type="button">▶ Playlist</button>
+        <button id="openPlaylistBtn" type="button">▶ List</button>
       </div>
     </header>
 
@@ -357,7 +296,7 @@
       </div>
       <div class="track-info">
         <div class="track-title" id="trackTitle">Belum ada lagu dipilih</div>
-        <div class="track-meta" id="trackMeta">Buka Playlist (▶) untuk pilih lagu atau scan APK</div>
+        <div class="track-meta" id="trackMeta">Buka List (▶) atau tekan + File</div>
       </div>
     </main>
 
@@ -385,7 +324,6 @@
 
   <div class="backdrop" id="backdrop"></div>
 
-  <!-- Drawer Kiri: Equalizer -->
   <aside class="drawer drawer-left" id="eqDrawer" aria-label="Equalizer">
     <div class="drawer-head">
       <strong>Equalizer</strong>
@@ -405,12 +343,9 @@
         <input id="eqHigh" type="range" min="-12" max="12" value="0" step="1" />
       </div>
     </div>
-    <div class="note">
-      EQ Web Audio memengaruhi pemutaran HTML &lt;audio&gt; di WebView; jika pemutaran dialihkan ke ExoPlayer native, pengaturan EQ perlu di sisi Android.
-    </div>
+    <div class="note">EQ Web Audio hanya memengaruhi audio HTML &lt;audio&gt;, bukan ExoPlayer native.</div>
   </aside>
 
-  <!-- Drawer Kanan: Playlist & Daftar Lagu -->
   <aside class="drawer drawer-right" id="playlistDrawer" aria-label="Playlist">
     <div class="drawer-head">
       <strong>Playlist &amp; Lagu</strong>
@@ -418,7 +353,7 @@
     </div>
     <div class="grid-2">
       <select id="playlistSelect"></select>
-      <button id="addCurrentToPlaylist" type="button">+ Lagu Ini</button>
+      <button id="addCurrentToPlaylist" type="button">+ Lagu</button>
     </div>
     <div class="grid-2">
       <input id="newPlaylistName" type="text" placeholder="Nama playlist baru..." />
@@ -473,20 +408,17 @@
       if (side === 'left') eqDrawer.classList.add('open');
       if (side === 'right') playlistDrawer.classList.add('open');
     }
-
     function closeDrawers() {
       eqDrawer.classList.remove('open');
       playlistDrawer.classList.remove('open');
       backdrop.classList.remove('open');
     }
-
     document.getElementById('openEqBtn').addEventListener('click', () => openDrawer('left'));
     document.getElementById('openPlaylistBtn').addEventListener('click', () => openDrawer('right'));
     document.getElementById('closeEqBtn').addEventListener('click', closeDrawers);
     document.getElementById('closePlaylistBtn').addEventListener('click', closeDrawers);
     backdrop.addEventListener('click', closeDrawers);
 
-    // Gestur geser untuk menutup drawer ke arah asalnya
     eqDrawer.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; }, { passive: true });
     eqDrawer.addEventListener('touchend', (e) => {
       if (touchStartX !== null && e.changedTouches[0].clientX - touchStartX < -55) closeDrawers();
@@ -500,7 +432,6 @@
     }, { passive: true });
 
     function setStatus(msg) { statusText.textContent = msg; }
-
     function fmtTime(sec) {
       if (!Number.isFinite(sec) || sec < 0) return '00:00';
       const m = Math.floor(sec / 60);
@@ -520,7 +451,6 @@
         req.onerror = () => reject(req.error);
       });
     }
-
     function idbGetAll(storeName) {
       return new Promise((resolve, reject) => {
         const tx = db.transaction(storeName, 'readonly');
@@ -529,7 +459,6 @@
         req.onerror = () => reject(req.error);
       });
     }
-
     function idbPut(storeName, value) {
       return new Promise((resolve, reject) => {
         const tx = db.transaction(storeName, 'readwrite');
@@ -538,7 +467,6 @@
         req.onerror = () => reject(req.error);
       });
     }
-
     function idbGet(storeName, key) {
       return new Promise((resolve, reject) => {
         const tx = db.transaction(storeName, 'readonly');
@@ -547,7 +475,6 @@
         req.onerror = () => reject(req.error);
       });
     }
-
     function isAudioFile(file) {
       if (!file) return false;
       if (file.type && file.type.startsWith('audio/')) return true;
@@ -569,7 +496,6 @@
         applyEQValues();
       } catch (_) {}
     }
-
     function applyEQValues() {
       const lowVal = Number(document.getElementById('eqLow').value);
       const midVal = Number(document.getElementById('eqMid').value);
@@ -577,11 +503,7 @@
       document.getElementById('eqLowVal').textContent = `${lowVal} dB`;
       document.getElementById('eqMidVal').textContent = `${midVal} dB`;
       document.getElementById('eqHighVal').textContent = `${highVal} dB`;
-      if (eqNodes) {
-        eqNodes.low.gain.value = lowVal;
-        eqNodes.mid.gain.value = midVal;
-        eqNodes.high.gain.value = highVal;
-      }
+      if (eqNodes) { eqNodes.low.gain.value = lowVal; eqNodes.mid.gain.value = midVal; eqNodes.high.gain.value = highVal; }
     }
 
     function getVisibleTracks() {
@@ -589,19 +511,16 @@
       const ids = new Set(playlists[activePlaylist] || []);
       return tracks.filter((t) => ids.has(t.id));
     }
-
     function renderPlaylists() {
       if (!Object.keys(playlists).includes('Semua Lagu')) playlists['Semua Lagu'] = tracks.map((t) => t.id);
       playlistSelect.innerHTML = '';
       Object.keys(playlists).forEach((name) => {
         const opt = document.createElement('option');
-        opt.value = name;
-        opt.textContent = name;
+        opt.value = name; opt.textContent = name;
         if (name === activePlaylist) opt.selected = true;
         playlistSelect.appendChild(opt);
       });
     }
-
     function renderTrackList() {
       const list = getVisibleTracks();
       trackListEl.innerHTML = '';
@@ -613,60 +532,36 @@
         const row = document.createElement('div');
         row.className = 'track-item' + (track.id === currentTrackId ? ' playing' : '');
         const info = document.createElement('div');
-        info.className = 'track-item-info';
         info.innerHTML = `<div class="track-item-title">${track.title}</div><div class="track-item-sub">${track.artist || 'Lokal'}</div>`;
         const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.textContent = 'Putar';
+        btn.type = 'button'; btn.textContent = 'Putar';
         btn.onclick = () => { playTrackById(track.id, true); closeDrawers(); };
         row.append(info, btn);
         trackListEl.appendChild(row);
       });
     }
-
-    async function savePlaylists() {
-      await idbPut(STORE_META, { key: 'playlists', value: playlists });
-    }
+    async function savePlaylists() { await idbPut(STORE_META, { key: 'playlists', value: playlists }); }
 
     async function playTrackById(id, autoPlay = true) {
       const track = tracks.find((t) => t.id === id);
       if (!track) return;
       currentTrackId = track.id;
-
-      if (activeObjectUrl) {
-        URL.revokeObjectURL(activeObjectUrl);
-        activeObjectUrl = null;
-      }
-      if (track.blob) {
-        activeObjectUrl = URL.createObjectURL(track.blob);
-        audio.src = activeObjectUrl;
-      } else if (track.uri) {
-        audio.src = track.uri;
-      }
-
+      if (activeObjectUrl) { URL.revokeObjectURL(activeObjectUrl); activeObjectUrl = null; }
+      if (track.blob) { activeObjectUrl = URL.createObjectURL(track.blob); audio.src = activeObjectUrl; }
+      else if (track.uri) { audio.src = track.uri; }
       trackTitle.textContent = track.title;
       trackMeta.textContent = track.artist || 'Audio Lokal';
       renderTrackList();
-
       if (window.AndroidAudio && typeof window.AndroidAudio.syncTrack === 'function') {
         try { window.AndroidAudio.syncTrack(track.title, track.artist || 'AIRA MP3 ;)'); } catch (_) {}
       }
-
       if (autoPlay) {
         setupEQ();
-        if (audioCtx && audioCtx.state === 'suspended') {
-          try { await audioCtx.resume(); } catch (_) {}
-        }
-        try {
-          await audio.play();
-          playBtn.textContent = 'Pause';
-          setStatus(`Memutar: ${track.title}`);
-        } catch (_) {
-          setStatus('Klik Play untuk memulai audio.');
-        }
+        if (audioCtx && audioCtx.state === 'suspended') { try { await audioCtx.resume(); } catch (_) {} }
+        try { await audio.play(); playBtn.textContent = 'Pause'; setStatus(`Memutar: ${track.title}`); }
+        catch (_) { setStatus('Klik Play untuk memulai audio.'); }
       }
     }
-
     function stepTrack(delta) {
       const list = getVisibleTracks();
       if (!list.length) return;
@@ -681,16 +576,11 @@
       for (const file of files) {
         const id = `file_${file.name}_${file.size}_${file.lastModified}`;
         const record = { id, title: file.name.replace(/\.[^/.]+$/, ''), artist: file.type || 'File Lokal', blob: file, uri: null };
-        if (!tracks.some((t) => t.id === id)) {
-          tracks.push(record);
-          await idbPut(STORE_TRACKS, record);
-        }
+        if (!tracks.some((t) => t.id === id)) { tracks.push(record); await idbPut(STORE_TRACKS, record); }
         if (!playlists['Semua Lagu'].includes(id)) playlists['Semua Lagu'].push(id);
         if (activePlaylist !== 'Semua Lagu' && !playlists[activePlaylist].includes(id)) playlists[activePlaylist].push(id);
       }
-      await savePlaylists();
-      renderPlaylists();
-      renderTrackList();
+      await savePlaylists(); renderPlaylists(); renderTrackList();
       setStatus(`${files.length} lagu ditambahkan.`);
       if (!currentTrackId && tracks.length) playTrackById(tracks[0].id, false);
       fileInput.value = '';
@@ -699,47 +589,28 @@
     createPlaylistBtn.addEventListener('click', async () => {
       const name = (newPlaylistName.value || '').trim();
       if (!name || playlists[name]) return;
-      playlists[name] = [];
-      activePlaylist = name;
-      await savePlaylists();
-      renderPlaylists();
-      renderTrackList();
-      newPlaylistName.value = '';
-      setStatus(`Playlist "${name}" dibuat.`);
+      playlists[name] = []; activePlaylist = name;
+      await savePlaylists(); renderPlaylists(); renderTrackList();
+      newPlaylistName.value = ''; setStatus(`Playlist "${name}" dibuat.`);
     });
-
-    playlistSelect.addEventListener('change', () => {
-      activePlaylist = playlistSelect.value;
-      renderTrackList();
-    });
-
+    playlistSelect.addEventListener('change', () => { activePlaylist = playlistSelect.value; renderTrackList(); });
     addCurrentToPlaylistBtn.addEventListener('click', async () => {
       if (!currentTrackId) return setStatus('Pilih lagu terlebih dahulu.');
       const target = playlistSelect.value;
       if (!playlists[target]) playlists[target] = [];
       if (!playlists[target].includes(currentTrackId)) {
-        playlists[target].push(currentTrackId);
-        await savePlaylists();
-        setStatus(`Masuk ke "${target}".`);
-      } else {
-        setStatus(`Sudah ada di "${target}".`);
-      }
+        playlists[target].push(currentTrackId); await savePlaylists(); setStatus(`Masuk ke "${target}".`);
+      } else { setStatus(`Sudah ada di "${target}".`); }
     });
 
     playBtn.addEventListener('click', async () => {
       if (!audio.src && tracks.length) return playTrackById(tracks[0].id, true);
       setupEQ();
-      if (audio.paused) {
-        try { await audio.play(); playBtn.textContent = 'Pause'; } catch (_) { setStatus('Gagal memutar audio.'); }
-      } else {
-        audio.pause();
-        playBtn.textContent = 'Play';
-      }
+      if (audio.paused) { try { await audio.play(); playBtn.textContent = 'Pause'; } catch (_) { setStatus('Gagal memutar audio.'); } }
+      else { audio.pause(); playBtn.textContent = 'Play'; }
     });
-
     prevBtn.addEventListener('click', () => stepTrack(-1));
     nextBtn.addEventListener('click', () => stepTrack(1));
-
     repeatBtn.addEventListener('click', () => {
       repeatIndex = (repeatIndex + 1) % REPEAT_MODES.length;
       const mode = REPEAT_MODES[repeatIndex];
@@ -749,16 +620,11 @@
         try { window.AndroidAudio.setRepeatMode(mode); } catch (_) {}
       }
     });
-
     scanNativeBtn.addEventListener('click', () => {
       if (window.AndroidAudio && typeof window.AndroidAudio.scanMediaStore === 'function') {
-        window.AndroidAudio.scanMediaStore();
-        setStatus('Meminta scan MediaStore ke APK...');
-      } else {
-        setStatus('Scan native hanya tersedia di APK.');
-      }
+        window.AndroidAudio.scanMediaStore(); setStatus('Meminta scan MediaStore ke APK...');
+      } else { setStatus('Scan native hanya tersedia di APK.'); }
     });
-
     window.receiveNativeTracks = async function (jsonString) {
       try {
         const items = JSON.parse(jsonString || '[]');
@@ -767,18 +633,11 @@
           const id = `native_${item.uri || item.title}`;
           if (!tracks.some((t) => t.id === id)) {
             const rec = { id, title: item.title || 'Audio', artist: item.artist || 'MediaStore', uri: item.uri, blob: null };
-            tracks.push(rec);
-            await idbPut(STORE_TRACKS, rec);
-            playlists['Semua Lagu'].push(id);
-            added++;
+            tracks.push(rec); await idbPut(STORE_TRACKS, rec); playlists['Semua Lagu'].push(id); added++;
           }
         }
-        await savePlaylists();
-        renderTrackList();
-        setStatus(`Scan APK: ${added} lagu baru.`);
-      } catch (_) {
-        setStatus('Gagal membaca hasil scan APK.');
-      }
+        await savePlaylists(); renderTrackList(); setStatus(`Scan APK: ${added} lagu baru.`);
+      } catch (_) { setStatus('Gagal membaca hasil scan APK.'); }
     };
 
     audio.addEventListener('timeupdate', () => {
@@ -786,21 +645,14 @@
       durationTimeEl.textContent = fmtTime(audio.duration);
       if (audio.duration) seekBar.value = (audio.currentTime / audio.duration) * 100;
     });
-
-    seekBar.addEventListener('input', () => {
-      if (audio.duration) audio.currentTime = (Number(seekBar.value) / 100) * audio.duration;
-    });
-
+    seekBar.addEventListener('input', () => { if (audio.duration) audio.currentTime = (Number(seekBar.value) / 100) * audio.duration; });
     audio.addEventListener('ended', () => {
       const mode = REPEAT_MODES[repeatIndex];
       if (mode === 'one') { audio.currentTime = 0; audio.play(); }
       else if (mode === 'all') stepTrack(1);
       else playBtn.textContent = 'Play';
     });
-
-    ['eqLow', 'eqMid', 'eqHigh'].forEach((id) => {
-      document.getElementById(id).addEventListener('input', applyEQValues);
-    });
+    ['eqLow', 'eqMid', 'eqHigh'].forEach((id) => document.getElementById(id).addEventListener('input', applyEQValues));
 
     (async function init() {
       try {
@@ -808,12 +660,9 @@
         tracks = await idbGetAll(STORE_TRACKS);
         const savedPlaylists = await idbGet(STORE_META, 'playlists');
         if (savedPlaylists && typeof savedPlaylists === 'object') playlists = savedPlaylists;
-        renderPlaylists();
-        renderTrackList();
+        renderPlaylists(); renderTrackList();
         if (tracks.length) playTrackById(tracks[0].id, false);
-      } catch (_) {
-        setStatus('IndexedDB tidak tersedia.');
-      }
+      } catch (_) { setStatus('IndexedDB tidak tersedia.'); }
     })();
   </script>
 </body>
