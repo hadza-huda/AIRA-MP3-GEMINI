@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101827" />
+  <title>AIRA MP3 ;)</title>
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    :root {
+      --bg: #0d1522;
+      --panel: #101827;
+      --panel-2: #162436;
+      --emerald: #008577;
+      --emerald-dark: #00574b;
+      --gold: #e5b84b;
+      --text: #f3f6fa;
+      --muted: #9fb0c4;
+      --border: rgba(229, 184, 75, 0.25);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: linear-gradient(180deg, #0b121d 0%, var(--bg) 55%, #091019 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px;
+    }
+    .app {
+      max-width: 560px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .card {
+      background: rgba(16, 24, 39, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--gold);
+      background: var(--panel-2);
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      color: var(--gold);
+    }
+    .sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .cover-box {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--panel-2);
+      border: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 12px;
+    }
+    .cover-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .track-title {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 2px;
+    }
+    .track-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .seek-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--gold);
+    }
+    .controls, .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    button, .btn-file {
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    button.primary {
+      background: linear-gradient(135deg, var(--emerald), var(--emerald-dark));
+      border-color: var(--gold);
+      font-weight: 600;
+    }
+    button.active {
+      outline: 2px solid var(--gold);
+    }
+    select, input[type="text"] {
+      width: 100%;
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 0.86rem;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 240px;
+      overflow: auto;
+      margin-top: 8px;
+    }
+    .track-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid transparent;
+      font-size: 0.85rem;
+    }
+    .track-item.playing {
+      border-color: var(--gold);
+      background: rgba(0, 133, 119, 0.22);
+    }
+    .eq-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .eq-band {
+      background: var(--panel-2);
+      padding: 8px;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 0.78rem;
+    }
+    .eq-band input {
+      width: 100%;
+    }
+    .status {
+      font-size: 0.78rem;
+      color: var(--gold);
+      margin-top: 8px;
+      min-height: 18px;
+    }
+    .note {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 6px;
+      line-height: 1.4;
+    }
+    input[type="file"] { display: none; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="card header">
+      <div class="brand">
+        <img src="aira.png" alt="AIRA MP3" onerror="this.style.display='none'" />
+        <div>
+          <h1>AIRA MP3 ;)</h1>
+          <div class="sub">Mode HTML / PWA • Siap Wrapper APK</div>
+        </div>
+      </div>
+      <label class="btn-file primary" for="fileInput">+ Pilih Lagu</label>
+      <input id="fileInput" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac,.flac" multiple />
+    </div>
+
+    <div class="card">
+      <div class="cover-box">
+        <img id="coverImg" src="cover.jpg" alt="Cover" onerror="this.style.display='none'" />
+      </div>
+      <div class="track-title" id="trackTitle">Belum ada lagu dipilih</div>
+      <div class="track-meta" id="trackMeta">Pilih file audio lokal atau scan dari APK</div>
+
+      <div class="seek-row">
+        <span id="currentTime">00:00</span>
+        <input id="seekBar" type="range" min="0" max="100" value="0" step="0.1" />
+        <span id="durationTime">00:00</span>
+      </div>
+
+      <div class="controls">
+        <button id="prevBtn" type="button">Prev</button>
+        <button id="playBtn" class="primary" type="button">Play</button>
+        <button id="nextBtn" type="button">Next</button>
+        <button id="repeatBtn" type="button">Repeat: Off</button>
+        <button id="scanNativeBtn" type="button">Scan APK</button>
+      </div>
+
+      <div class="status" id="statusText">Siap digunakan.</div>
+      <audio id="audioPlayer" preload="metadata"></audio>
+    </div>
+
+    <div class="card" id="playlistDrawer">
+      <strong>Playlist</strong>
+      <div class="grid-2">
+        <select id="playlistSelect"></select>
+        <button id="addCurrentToPlaylist" type="button">+ Lagu Ini</button>
+      </div>
+      <div class="grid-2">
+        <input id="newPlaylistName" type="text" placeholder="Nama playlist baru..." />
+        <button id="createPlaylist" type="button">Buat</button>
+      </div>
+      <div class="list" id="trackList"></div>
+    </div>
+
+    <div class="card" id="eqDrawer">
+      <strong>Equalizer (Web Audio)</strong>
+      <div class="eq-grid">
+        <div class="eq-band">
+          <div>Bass (60Hz)</div>
+          <input id="eqLow" type="range" min="-12" max="12" value="0" step="1" />
+          <span id="eqLowVal">0 dB</span>
+        </div>
+        <div class="eq-band">
+          <div>Mid (1kHz)</div>
+          <input id="eqMid" type="range" min="-12" max="12" value="0" step="1" />
+          <span id="eqMidVal">0 dB</span>
+        </div>
+        <div class="eq-band">
+          <div>Treble (8kHz)</div>
+          <input id="eqHigh" type="range" min="-12" max="12" value="0" step="1" />
+          <span id="eqHighVal">0 dB</span>
+        </div>
+      </div>
+      <div class="note">
+        Catatan: EQ Web Audio memengaruhi pemutaran HTML `<audio>`. Jika nanti pemutaran dialihkan ke ExoPlayer native di APK, EQ perlu disetel di sisi Android.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DB_NAME = 'aira_mp3_db_v1';
+    const STORE_TRACKS = 'tracks';
+    const STORE_META = 'meta';
+    const REPEAT_MODES = ['off', 'one', 'all'];
+
+    const audio = document.getElementById('audioPlayer');
+    const fileInput = document.getElementById('fileInput');
+    const trackTitle = document.getElementById('trackTitle');
+    const trackMeta = document.getElementById('trackMeta');
+    const seekBar = document.getElementById('seekBar');
+    const currentTimeEl = document.getElementById('currentTime');
+    const durationTimeEl = document.getElementById('durationTime');
+    const playBtn = document.getElementById('playBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const repeatBtn = document.getElementById('repeatBtn');
+    const scanNativeBtn = document.getElementById('scanNativeBtn');
+    const playlistSelect = document.getElementById('playlistSelect');
+    const newPlaylistName = document.getElementById('newPlaylistName');
+    const createPlaylistBtn = document.getElementById('createPlaylist');
+    const addCurrentToPlaylistBtn = document.getElementById('addCurrentToPlaylist');
+    const trackListEl = document.getElementById('trackList');
+    const statusText = document.getElementById('statusText');
+
+    let db = null;
+    let tracks = [];
+    let playlists = { 'Semua Lagu': [] };
+    let activePlaylist = 'Semua Lagu';
+    let currentTrackId = null;
+    let repeatIndex = 0;
+    let activeObjectUrl = null;
+    let audioCtx = null;
+    let eqNodes = null;
+
+    function setStatus(msg) {
+      statusText.textContent = msg;
+    }
+
+    function fmtTime(sec) {
+      if (!Number.isFinite(sec) || sec < 0) return '00:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const d = e.target.result;
+          if (!d.objectStoreNames.contains(STORE_TRACKS)) {
+            d.createObjectStore(STORE_TRACKS, { keyPath: 'id' });
+          }
+          if (!d.objectStoreNames.contains(STORE_META)) {
+            d.createObjectStore(STORE_META, { keyPath: 'key' });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function idbGetAll(storeName) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(storeName, 'readonly');
+        const req = tx.objectStore(storeName).getAll();
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function idbPut(storeName, value) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(storeName, 'readwrite');
+        const req = tx.objectStore(storeName).put(value);
+        req.onsuccess = () => resolve();
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function idbGet(storeName, key) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(storeName, 'readonly');
+        const req = tx.objectStore(storeName).get(key);
+        req.onsuccess = () => resolve(req.result ? req.result.value : null);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function isAudioFile(file) {
+      if (!file) return false;
+      if (file.type && file.type.startsWith('audio/')) return true;
+      return /\.(mp3|m4a|wav|ogg|aac|flac|opus|m3u|m3u8)$/i.test(file.name || '');
+    }
+
+    function setupEQ() {
+      if (audioCtx) return;
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      try {
+        audioCtx = new Ctx();
+        const source = audioCtx.createMediaElementSource(audio);
+        const low = audioCtx.createBiquadFilter();
+        low.type = 'lowshelf';
+        low.frequency.value = 60;
+
+        const mid = audioCtx.createBiquadFilter();
+        mid.type = 'peaking';
+        mid.frequency.value = 1000;
+        mid.Q.value = 1;
+
+        const high = audioCtx.createBiquadFilter();
+        high.type = 'highshelf';
+        high.frequency.value = 8000;
+
+        source.connect(low);
+        low.connect(mid);
+        mid.connect(high);
+        high.connect(audioCtx.destination);
+        eqNodes = { low, mid, high };
+        applyEQValues();
+      } catch (_) {}
+    }
+
+    function applyEQValues() {
+      const lowVal = Number(document.getElementById('eqLow').value);
+      const midVal = Number(document.getElementById('eqMid').value);
+      const highVal = Number(document.getElementById('eqHigh').value);
+      document.getElementById('eqLowVal').textContent = `${lowVal} dB`;
+      document.getElementById('eqMidVal').textContent = `${midVal} dB`;
+      document.getElementById('eqHighVal').textContent = `${highVal} dB`;
+      if (eqNodes) {
+        eqNodes.low.gain.value = lowVal;
+        eqNodes.mid.gain.value = midVal;
+        eqNodes.high.gain.value = highVal;
+      }
+    }
+
+    function getVisibleTracks() {
+      if (activePlaylist === 'Semua Lagu') return tracks;
+      const ids = new Set(playlists[activePlaylist] || []);
+      return tracks.filter((t) => ids.has(t.id));
+    }
+
+    function renderPlaylists() {
+      const names = Object.keys(playlists);
+      if (!names.includes('Semua Lagu')) playlists['Semua Lagu'] = tracks.map((t) => t.id);
+      playlistSelect.innerHTML = '';
+      Object.keys(playlists).forEach((name) => {
+        const opt = document.createElement('option');
+        opt.value = name;
+        opt.textContent = name;
+        if (name === activePlaylist) opt.selected = true;
+        playlistSelect.appendChild(opt);
+      });
+    }
+
+    function renderTrackList() {
+      const list = getVisibleTracks();
+      trackListEl.innerHTML = '';
+      if (!list.length) {
+        trackListEl.innerHTML = '<div class="note">Belum ada lagu di playlist ini.</div>';
+        return;
+      }
+      list.forEach((track) => {
+        const row = document.createElement('div');
+        row.className = 'track-item' + (track.id === currentTrackId ? ' playing' : '');
+        const info = document.createElement('div');
+        info.innerHTML = `<strong>${track.title}</strong><div class="sub">${track.artist || 'Lokal'}</div>`;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = 'Putar';
+        btn.onclick = () => playTrackById(track.id);
+        row.append(info, btn);
+        trackListEl.appendChild(row);
+      });
+    }
+
+    async function savePlaylists() {
+      await idbPut(STORE_META, { key: 'playlists', value: playlists });
+    }
+
+    async function playTrackById(id, autoPlay = true) {
+      const track = tracks.find((t) => t.id === id);
+      if (!track) return;
+      currentTrackId = track.id;
+
+      if (activeObjectUrl) {
+        URL.revokeObjectURL(activeObjectUrl);
+        activeObjectUrl = null;
+      }
+
+      if (track.blob) {
+        activeObjectUrl = URL.createObjectURL(track.blob);
+        audio.src = activeObjectUrl;
+      } else if (track.uri) {
+        audio.src = track.uri;
+      }
+
+      trackTitle.textContent = track.title;
+      trackMeta.textContent = track.artist || 'Audio Lokal';
+      renderTrackList();
+
+      if (window.AndroidAudio && typeof window.AndroidAudio.syncTrack === 'function') {
+        try { window.AndroidAudio.syncTrack(track.title, track.artist || 'AIRA MP3 ;)'); } catch (_) {}
+      }
+
+      if (autoPlay) {
+        setupEQ();
+        if (audioCtx && audioCtx.state === 'suspended') {
+          try { await audioCtx.resume(); } catch (_) {}
+        }
+        try {
+          await audio.play();
+          playBtn.textContent = 'Pause';
+          setStatus(`Memutar: ${track.title}`);
+        } catch (err) {
+          setStatus('Klik Play untuk memulai audio.');
+        }
+      }
+    }
+
+    function stepTrack(delta) {
+      const list = getVisibleTracks();
+      if (!list.length) return;
+      const idx = list.findIndex((t) => t.id === currentTrackId);
+      const nextIdx = idx === -1 ? 0 : (idx + delta + list.length) % list.length;
+      playTrackById(list[nextIdx].id, true);
+    }
+
+    fileInput.addEventListener('change', async (e) => {
+      const files = Array.from(e.target.files || []).filter(isAudioFile);
+      if (!files.length) {
+        setStatus('Tidak ada file audio valid yang terpilih.');
+        return;
+      }
+      for (const file of files) {
+        const id = `file_${file.name}_${file.size}_${file.lastModified}`;
+        const exists = tracks.some((t) => t.id === id);
+        const record = {
+          id,
+          title: file.name.replace(/\.[^/.]+$/, ''),
+          artist: file.type || 'File Lokal',
+          blob: file,
+          uri: null
+        };
+        if (!exists) {
+          tracks.push(record);
+          await idbPut(STORE_TRACKS, record);
+        }
+        if (!playlists['Semua Lagu'].includes(id)) {
+          playlists['Semua Lagu'].push(id);
+        }
+        if (activePlaylist !== 'Semua Lagu' && !playlists[activePlaylist].includes(id)) {
+          playlists[activePlaylist].push(id);
+        }
+      }
+      await savePlaylists();
+      renderPlaylists();
+      renderTrackList();
+      setStatus(`${files.length} file audio ditambahkan.`);
+      if (!currentTrackId && tracks.length) {
+        playTrackById(tracks[0].id, false);
+      }
+      fileInput.value = '';
+    });
+
+    createPlaylistBtn.addEventListener('click', async () => {
+      const name = (newPlaylistName.value || '').trim();
+      if (!name) return;
+      if (!playlists[name]) {
+        playlists[name] = [];
+        activePlaylist = name;
+        await savePlaylists();
+        renderPlaylists();
+        renderTrackList();
+        newPlaylistName.value = '';
+        setStatus(`Playlist "${name}" dibuat.`);
+      }
+    });
+
+    playlistSelect.addEventListener('change', () => {
+      activePlaylist = playlistSelect.value;
+      renderTrackList();
+    });
+
+    addCurrentToPlaylistBtn.addEventListener('click', async () => {
+      if (!currentTrackId) return setStatus('Pilih lagu terlebih dahulu.');
+      const target = playlistSelect.value;
+      if (!playlists[target]) playlists[target] = [];
+      if (!playlists[target].includes(currentTrackId)) {
+        playlists[target].push(currentTrackId);
+        await savePlaylists();
+        setStatus(`Lagu ditambahkan ke "${target}".`);
+      } else {
+        setStatus(`Lagu sudah ada di "${target}".`);
+      }
+    });
+
+    playBtn.addEventListener('click', async () => {
+      if (!audio.src && tracks.length) {
+        return playTrackById(tracks[0].id, true);
+      }
+      setupEQ();
+      if (audio.paused) {
+        try {
+          await audio.play();
+          playBtn.textContent = 'Pause';
+        } catch (_) {
+          setStatus('Gagal memutar audio.');
+        }
+      } else {
+        audio.pause();
+        playBtn.textContent = 'Play';
+      }
+    });
+
+    prevBtn.addEventListener('click', () => stepTrack(-1));
+    nextBtn.addEventListener('click', () => stepTrack(1));
+
+    repeatBtn.addEventListener('click', () => {
+      repeatIndex = (repeatIndex + 1) % REPEAT_MODES.length;
+      const mode = REPEAT_MODES[repeatIndex];
+      audio.loop = mode === 'one';
+      repeatBtn.textContent = `Repeat: ${mode === 'off' ? 'Off' : mode === 'one' ? 'One' : 'All'}`;
+      if (window.AndroidAudio && typeof window.AndroidAudio.setRepeatMode === 'function') {
+        try { window.AndroidAudio.setRepeatMode(mode); } catch (_) {}
+      }
+    });
+
+    scanNativeBtn.addEventListener('click', () => {
+      if (window.AndroidAudio && typeof window.AndroidAudio.scanMediaStore === 'function') {
+        window.AndroidAudio.scanMediaStore();
+        setStatus('Meminta scan MediaStore ke APK...');
+      } else {
+        setStatus('Scan native hanya tersedia di wrapper APK.');
+      }
+    });
+
+    window.receiveNativeTracks = async function (jsonString) {
+      try {
+        const items = JSON.parse(jsonString || '[]');
+        let added = 0;
+        for (const item of items) {
+          const id = `native_${item.uri || item.title}`;
+          if (!tracks.some((t) => t.id === id)) {
+            const rec = { id, title: item.title || 'Audio', artist: item.artist || 'MediaStore', uri: item.uri, blob: null };
+            tracks.push(rec);
+            await idbPut(STORE_TRACKS, rec);
+            playlists['Semua Lagu'].push(id);
+            added++;
+          }
+        }
+        await savePlaylists();
+        renderTrackList();
+        setStatus(`Scan APK selesai: ${added} lagu baru.`);
+      } catch (_) {
+        setStatus('Gagal membaca hasil scan APK.');
+      }
+    };
+
+    audio.addEventListener('timeupdate', () => {
+      currentTimeEl.textContent = fmtTime(audio.currentTime);
+      durationTimeEl.textContent = fmtTime(audio.duration);
+      if (audio.duration) {
+        seekBar.value = (audio.currentTime / audio.duration) * 100;
+      }
+    });
+
+    seekBar.addEventListener('input', () => {
+      if (audio.duration) {
+        audio.currentTime = (Number(seekBar.value) / 100) * audio.duration;
+      }
+    });
+
+    audio.addEventListener('ended', () => {
+      const mode = REPEAT_MODES[repeatIndex];
+      if (mode === 'one') {
+        audio.currentTime = 0;
+        audio.play();
+      } else if (mode === 'all') {
+        stepTrack(1);
+      } else {
+        playBtn.textContent = 'Play';
+      }
+    });
+
+    ['eqLow', 'eqMid', 'eqHigh'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', applyEQValues);
+    });
+
+    (async function init() {
+      try {
+        db = await openDB();
+        tracks = await idbGetAll(STORE_TRACKS);
+        const savedPlaylists = await idbGet(STORE_META, 'playlists');
+        if (savedPlaylists && typeof savedPlaylists === 'object') {
+          playlists = savedPlaylists;
+        }
+        renderPlaylists();
+        renderTrackList();
+        if (tracks.length) {
+          playTrackById(tracks[0].id, false);
+        }
+      } catch (_) {
+        setStatus('IndexedDB tidak tersedia di mode ini.');
+      }
+    })();
+  </script>
+</body>
+</html>
